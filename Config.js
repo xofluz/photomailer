@@ -14,8 +14,8 @@
 const DEFAULT_CONFIG = {
     recipientColumn: "Email",
     statusColumn: "Images Sent",
-    boothColumn: "Booth",
-    imageNumbersColumn: "Image Numbers",
+    boothColumn: "Photo Booth",
+    imageNumbersColumn: "Photo Number",
     filePrefix: "IMG_",
     fileSuffix: ".jpg",
     imageFolderNames: ["A", "B"],
