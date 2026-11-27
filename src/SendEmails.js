@@ -47,28 +47,7 @@ function sendEmails(
     // Assumes row 1 contains our column headings
     const rawHeadings = data.shift();
     if (!rawHeadings) throw new Error('Sheet has no data, expected a header row.');
-    const headings = rawHeadings.map(s => s.split('\n')[0].trim())
-    const duplicates = headings.filter((h, i) => headings.indexOf(h) !== i)
-    if (duplicates.length > 0) {
-        throw new Error(`Duplicate column headers: ${[...new Set(duplicates)].join(", ")}`)
-    }
-    // Gets the index of the column named 'Email Status' (Assumes header names are unique)
-    // @see http://ramblings.mcpher.com/Home/excelquirks/gooscript/arrayfunctions
-    const statusColIdx = headings.indexOf(config.statusColumn);
-
-    // Converts 2d array into an object array
-    // See https://stackoverflow.com/a/22917499/1027723
-    // For a pretty version, see https://mashe.hawksey.info/?p=17869/#comment-184945
-    const registrations = data.map(row => Object.fromEntries(headings.map((key, idx) => [key, row[idx] ?? ''])));
-
-    // Gets the draft Gmail message to use as a template
-    const emailTemplate = getGmailTemplateFromDrafts_(subjectLine);
-
-    // Get the parent folder of the sheet
-    const parentFolder = getParentFolder(spreadsheet)
-
-    // Get the image folders located next to the sheet
-    const imageFolders = getImageFolders(parentFolder, config.imageFolderNames)
+    const headings = parseHeadings(rawHeadings)
 
     // Validate that all configured column names are found in the spreadsheet
     validateConfiguredColumns(
@@ -81,7 +60,26 @@ function sendEmails(
         ]
     )
 
-    // Declare range of status messages to write
+    // Gets the 1-based index of the status column
+    const statusColIdx = headings.indexOf(config.statusColumn) + 1;
+
+    // Converts 2d array into a registration array
+    const registrations = data.map(row => Object.fromEntries(
+        headings
+            .map((key, idx) => [key, row[idx] ?? ''])
+            .filter(([key]) => key !== '')
+    ));
+
+    // Gets the draft Gmail message to use as a template
+    const emailTemplate = getGmailTemplateFromDrafts_(subjectLine);
+
+    // Get the parent folder of the sheet
+    const parentFolder = getParentFolder(spreadsheet)
+
+    // Get the image folders located next to the sheet
+    const imageFolders = getImageFolders(parentFolder, config.imageFolderNames)
+
+    // Define the range of status messages to write
     const statusRange = sheet.getRange(2, statusColIdx, registrations.length)
 
     // Loops through all the rows of data
@@ -179,20 +177,6 @@ function sendEmails(
             message: { subject: subject_line, text: msg.getPlainBody(), html: htmlBody },
             attachments: attachments, inlineImages: imagesByCid
         };
-    }
-
-    /**
-     * Validate that all configured columns are found in the spreadsheet.
-     * If any are missing, throw an error.
-     * @param {string[]} headings array of headings in the spreadsheet
-     * @param {string[]} configuredColumns array of columns defined in the config
-     */
-    function validateConfiguredColumns(headings, configuredColumns) {
-        const missingColumns = configuredColumns
-            .filter(configuredColumn => !headings.includes(configuredColumn))
-        if (missingColumns.length > 0) {
-            throw new Error(`Missing columns: ${missingColumns.join(", ")}. Found: ${headings.join(", ")}`)
-        }
     }
 
     /**
