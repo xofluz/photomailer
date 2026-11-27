@@ -1,3 +1,6 @@
+// The following code belongs in a container-bound script which
+// imports Photo Mailer as a library with the name PhotoMailer.
+
 function onOpen() {
     const ui = SpreadsheetApp.getUi()
     ui.createMenu("Email")
@@ -6,8 +9,5 @@ function onOpen() {
 }
 
 function sendPhotos() {
-    sendEmails()
-
-    // When calling into the library, prefix with the library name as below.
-    // PhotoMailer.sendEmails()
+    PhotoMailer.sendEmails()
 }

@@ -1,8 +1,9 @@
 {
   "compilerOptions": {
+    "target": "ES2022",
     "checkJs": true,
     "strict": true,
-    "types": ["google-apps-script"],
+    "types": ["google-apps-script"]
   },
-  "include": ["src/*.js", "example/*.js"]
+  "include": ["src/**/*.js"]
 }
