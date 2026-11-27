@@ -127,8 +127,6 @@ function sendEmails(
 
                 statusRange.getCell(idx + 1, 1).setValue(e instanceof Error ? e.message : String(e));
             }
-        } else {
-            statusRange.getCell(idx + 1, 1).setValue(registration[config.statusColumn]);
         }
     });
 
