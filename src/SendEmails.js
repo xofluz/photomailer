@@ -47,10 +47,10 @@ function sendEmails(
     // Assumes row 1 contains our column headings
     const rawHeadings = data.shift();
     if (!rawHeadings) throw new Error('Sheet has no data, expected a header row.');
-    const headings = parseHeadings(rawHeadings)
+    const headings = parseHeadings_(rawHeadings)
 
     // Validate that all configured column names are found in the spreadsheet
-    validateConfiguredColumns(
+    validateConfiguredColumns_(
         headings,
         [
             config.recipientColumn,
@@ -77,10 +77,10 @@ function sendEmails(
     const emailTemplate = getGmailTemplateFromDrafts_(subjectLine);
 
     // Get the parent folder of the sheet
-    const parentFolder = getParentFolder(spreadsheet)
+    const parentFolder = getParentFolder_(spreadsheet)
 
     // Get the image folders located next to the sheet
-    const imageFolders = getImageFolders(parentFolder, config.imageFolderNames)
+    const imageFolders = getImageFolders_(parentFolder, config.imageFolderNames)
 
     // Define the range of status messages to write
     const statusRange = sheet.getRange(2, statusColIdx, registrations.length)
@@ -101,11 +101,11 @@ function sendEmails(
                 const imageNumbersString = registration[config.imageNumbersColumn];
 
                 // Parse the string into a list of numbers
-                const fileNames = parseNumbers(imageNumbersString, config.numberLength, config.filePrefix, config.fileSuffix);
+                const fileNames = parseNumbers_(imageNumbersString, config.numberLength, config.filePrefix, config.fileSuffix);
                 if (fileNames.length === 0) throw new Error(`No images specified.`)
 
                 // Get attachments from Google Drive
-                const attachments = getAttachments(imageFolder, fileNames);
+                const attachments = getAttachments_(imageFolder, fileNames);
 
                 // Get the message from the Gmail template
                 const msgObj = fillInTemplateFromObject_(emailTemplate.message, registration);

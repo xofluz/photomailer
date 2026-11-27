@@ -6,7 +6,7 @@
  * @param {string} kinds plural noun for error messages, e.g. "folders"
  * @returns {T[]} exactly one match per name, in order
  */
-function getExactlyOne(names, lookup, kinds) {
+function getExactlyOne_(names, lookup, kinds) {
     const record = names
         .map(name => (
             {name, matches: lookup(name)}
@@ -35,10 +35,10 @@ function getExactlyOne(names, lookup, kinds) {
  * @param {string[]} fileNames the numbers of the images to return
  * @return {readonly GoogleAppsScript.Base.BlobSource[]} the images to be attached to an email
  */
-function getAttachments(imageFolder, fileNames) {
-    return getExactlyOne(
+function getAttachments_(imageFolder, fileNames) {
+    return getExactlyOne_(
         fileNames,
-        name => immutableArray(imageFolder.getFilesByName(name)),
+        name => immutableArray_(imageFolder.getFilesByName(name)),
         "images"
     ).map(file => file.getBlob())
 }
@@ -49,10 +49,10 @@ function getAttachments(imageFolder, fileNames) {
  * @param {string[]} imageFolderNames names of the image folders
  * @returns {Record<string, GoogleAppsScript.Drive.Folder>} the image folders which match the given names
  */
-function getImageFolders(parentFolder, imageFolderNames) {
-    const folders = getExactlyOne(
+function getImageFolders_(parentFolder, imageFolderNames) {
+    const folders = getExactlyOne_(
         imageFolderNames,
-        name => immutableArray(parentFolder.getFoldersByName(name)),
+        name => immutableArray_(parentFolder.getFoldersByName(name)),
         "folders"
     )
     return Object.fromEntries(imageFolderNames.map((name, i) => [name, folders[i]]))
@@ -63,8 +63,8 @@ function getImageFolders(parentFolder, imageFolderNames) {
  * @param {GoogleAppsScript.Spreadsheet.Spreadsheet} spreadsheet
  * @returns {GoogleAppsScript.Drive.Folder} the parent folder of the spreadsheet
  */
-function getParentFolder(spreadsheet) {
-    const parentFolders = immutableArray(DriveApp.getFileById(spreadsheet.getId()).getParents())
+function getParentFolder_(spreadsheet) {
+    const parentFolders = immutableArray_(DriveApp.getFileById(spreadsheet.getId()).getParents())
 
     if (parentFolders.length === 0) throw new Error(`No parent parent folder found for sheet`)
     if (parentFolders.length > 1) throw new Error(`More than one parent folder found for sheet`)

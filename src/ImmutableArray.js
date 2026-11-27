@@ -8,7 +8,7 @@
  * @param {Iter<T>} iter
  * @return {Generator<T>}
  */
-function* iterate(iter) {
+function* iterate_(iter) {
     while (iter.hasNext()) {
         yield iter.next();
     }
@@ -20,6 +20,6 @@ function* iterate(iter) {
  * @param {Iter<T>} iter
  * @return {readonly T[]}
  */
-function immutableArray(iter) {
-    return Object.freeze(Array.from(iterate(iter)));
+function immutableArray_(iter) {
+    return Object.freeze(Array.from(iterate_(iter)));
 }

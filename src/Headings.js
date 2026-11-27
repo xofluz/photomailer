@@ -3,7 +3,7 @@
  * @param {string[]} rawHeadings
  * @returns {string[]}
  */
-function parseHeadings(rawHeadings) {
+function parseHeadings_(rawHeadings) {
     const headings = rawHeadings.map(s => s.split('\n')[0].trim())
     const namedHeadings = headings.filter(h => h !== '')
     const duplicateHeadings = namedHeadings.filter((h, i) => namedHeadings.indexOf(h) !== i)
@@ -19,7 +19,7 @@ function parseHeadings(rawHeadings) {
  * @param {string[]} headings array of headings in the spreadsheet
  * @param {string[]} configuredColumns array of columns defined in the config
  */
-function validateConfiguredColumns(headings, configuredColumns) {
+function validateConfiguredColumns_(headings, configuredColumns) {
     const missingColumns = configuredColumns
         .filter(configuredColumn => !headings.includes(configuredColumn))
     if (missingColumns.length > 0) {

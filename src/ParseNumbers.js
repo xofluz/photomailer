@@ -7,7 +7,7 @@
  * @param {string} fileSuffix the suffix for the numbers
  * @returns {string[]} the formatted numbers
  */
-function parseNumbers(numbersString, numberLength, filePrefix, fileSuffix) {
+function parseNumbers_(numbersString, numberLength, filePrefix, fileSuffix) {
     const pieces = numbersString
         .split(",")
         .map(s => s.trim())
