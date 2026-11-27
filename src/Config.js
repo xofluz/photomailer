@@ -4,6 +4,7 @@
  * @property {string} statusColumn
  * @property {string} boothColumn
  * @property {string} imageNumbersColumn
+ * @property {number} numberLength
  * @property {string} filePrefix
  * @property {string} fileSuffix
  * @property {string[]} imageFolderNames
@@ -16,6 +17,7 @@ const DEFAULT_CONFIG = {
     statusColumn: "Images Sent",
     boothColumn: "Photo Booth",
     imageNumbersColumn: "Photo Number",
+    numberLength: 4,
     filePrefix: "IMG_",
     fileSuffix: ".jpg",
     imageFolderNames: ["A", "B"],
