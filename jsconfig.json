@@ -4,5 +4,5 @@
     "strict": true,
     "types": ["google-apps-script"],
   },
-  "include": ["*.js"]
+  "include": ["src/*.js", "example/*.js"]
 }
