@@ -136,7 +136,6 @@ function sendEmails(
     * @property {Record<string, GoogleAppsScript.Base.BlobSource>} inlineImages
     */
 
-    //Record<string, GoogleAppsScript.Gmail.GmailAttachment>
     /**
      * Get a Gmail draft message by matching the subject line.
      * @param {string} subject_line to search for draft message
