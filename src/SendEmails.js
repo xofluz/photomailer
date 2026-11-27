@@ -126,6 +126,8 @@ function sendEmails(
                 // modify cell to record error
 
                 statusRange.getCell(idx + 1, 1).setValue(e instanceof Error ? e.message : String(e));
+            } finally {
+                SpreadsheetApp.flush()
             }
         }
     });
