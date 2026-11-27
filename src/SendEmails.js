@@ -69,6 +69,9 @@ function sendEmails(
             .map((key, idx) => [key, row[idx] ?? ''])
             .filter(([key]) => key !== '')
     ));
+    if (registrations.length === 0) {
+        throw new Error(`Sheet contains no registrations`)
+    }
 
     // Gets the draft Gmail message to use as a template
     const emailTemplate = getGmailTemplateFromDrafts_(subjectLine);
