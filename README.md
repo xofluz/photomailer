@@ -11,7 +11,7 @@ It is recommended not to touch the linked sheet but rather create a new sheet an
 
 *TODO: make public templates for the form and sheet.*
 
-In the sheet with all the imported data and the added status column, create a Google Apps Script under "Extensions" > "Apps Script". Replace the automatically generated code inside `Code.gs` with the code in `example/Code.js` from this repository. Import this library via its Script ID as `PhotoMailer` and pick a version number, not `HEAD`. The Script ID is found under the library project's Project Settings.
+In the sheet with all the imported data and the added status column, create a Google Apps Script under "Extensions" > "Apps Script". Replace the automatically generated code inside `Code.gs` with the code in `example/Code.js` from this repository. Import this library via its Script ID as `PhotoMailer` and pick a version number, not `HEAD`. The Script ID is found under the library project's Project Settings. To create your own copy of the library, see *Push to your own script* below.
 
 The column headings in the first row must match the column names in `DEFAULT_CONFIG` (`recipientColumn`, `statusColumn`, `boothColumn` and `imageNumbersColumn`). If the sheet uses another name, the config can be partially overridden via the optional parameter `config_overrides` to `sendEmails`, e.g.:
 ```javascript
@@ -21,7 +21,7 @@ See `src/Config.js` for all the fields. The field `senderName` defaults to "PF F
 
 The folders `A` and `B` containing the photos should sit next to the sheet. The sheet must have exactly one parent folder. The script will find them via the sheet's parent folder. Photo files should be named `IMG_####.jpg`.
 
-The values in the Photo Booth column must match a folder name eactly (`A` or `B`). The values in the Photo Number column must be a comma-separated list of numbers of up to four digits each. Folder names are configurable through `imageFolderNames`. The photo filename format is configurable through `numberLength`, `filePrefix` and `fileSuffix`.
+The values in the Photo Booth column must match a folder name exactly (`A` or `B`). The values in the Photo Number column must be a comma-separated list of numbers of up to four digits each. Folder names are configurable through `imageFolderNames`. The photo filename format is configurable through `numberLength`, `filePrefix` and `fileSuffix`.
 
 ## Usage
 
@@ -35,9 +35,11 @@ The script runs on the active tab, so be sure to have the correct tab open.
 
 For each registration row, the script will fill out the status column. If the email was sent successfully, the current date is written. If an error occurred, it is written instead and the email is not sent. The script skips rows with a non-empty status cell, so once the errors are resolved, clear the cells with errors from the status column and re-run the script.
 
+**Tip:** For a first real run, test with one row addressed to yourself, because sent emails can't be unsent.
+
 ## Develop Locally
 
-Install `clasp` to be able to pull/push the code between a local repository and the Apps Script.
+Install clasp to be able to pull/push the code between a local repository and the Apps Script.
 ```console
 npm install -g @google/clasp
 ```
@@ -64,17 +66,18 @@ which prints the URL and lets you type it into the browser and log into the corr
 
 1. Create an empty script at [script.google.com](https://script.google.com) and copy its Script ID from "Project Settings".
 
-2. Create a `.clasp.json` file in the root of the repository with your Script ID (see `.clasp.json.example`):
-   ```json
-   { "scriptId": "<your script ID>" }
-   ```
+2. Create a `.clasp.json` file in the root of the repository
+    ```console
+    cp .clasp.json.example .clasp.json
+    ```
+    and add your Script ID to it.
 
 3. Push the code and create a version:
-   ```console
-   clasp push
-   clasp version "1.0"
-   ```
-   The first push may ask to overwrite the remote `appsscript.json`, which is fine. Afterwards, open the script in the browser and check that only the files from `src/` are there. If the default `Code.gs` is still present, delete it.
+    ```console
+    clasp push
+    clasp version "1.0"
+    ```
+    The first push may ask to overwrite the remote `appsscript.json`, which is fine. Afterwards, open the script in the browser and check that only the files from `src/` and `appsscript.json` are there. `appsscript.json` is hidden by default in Apps Script. If the default `Code.gs` is still present, delete it.
 
 ### Working on the code
 
