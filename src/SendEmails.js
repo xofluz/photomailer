@@ -98,7 +98,7 @@ function sendEmails(
                 const imageNumbersString = registration[config.imageNumbersColumn];
 
                 // Parse the string into a list of numbers
-                const fileNames = parseNumbers(imageNumbersString, config.filePrefix, config.fileSuffix);
+                const fileNames = parseNumbers(imageNumbersString, 4, config.filePrefix, config.fileSuffix);
                 if (fileNames.length === 0) throw new Error(`No images specified.`)
 
                 // Get attachments from Google Drive
