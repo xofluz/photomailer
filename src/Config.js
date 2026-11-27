@@ -12,7 +12,7 @@
 
 /** @type {Config} */
 const DEFAULT_CONFIG = {
-    recipientColumn: "Email",
+    recipientColumn: "Email address",
     statusColumn: "Images Sent",
     boothColumn: "Photo Booth",
     imageNumbersColumn: "Photo Number",
