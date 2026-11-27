@@ -21,7 +21,7 @@
  * @param {Partial<Config>} config_overrides Values to override the default config
  */
 function sendEmails(
-    config_overrides=DEFAULT_CONFIG
+    config_overrides={}
 ) {
     // Load default config with optional overrides
     const config = { ...DEFAULT_CONFIG, ...config_overrides }
