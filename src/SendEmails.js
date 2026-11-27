@@ -34,7 +34,7 @@ function sendEmails(
         ui.ButtonSet.OK_CANCEL
     );
     if (response.getSelectedButton() !== ui.Button.OK) return;
-    const subjectLine = response.getResponseText();
+    const subjectLine = response.getResponseText().trim();
     if (!subjectLine) return;
 
     // Get the active sheet
