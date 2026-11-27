@@ -1,5 +1,5 @@
 /**
- * Utility function to get exactly one resource and fail if any names doesn't resolve to exactly one
+ * Utility function to get exactly one resource and fail if any name doesn't resolve to exactly one
  * @template T
  * @param {string[]} names names of resources to look up
  * @param {(name: string) => readonly T[]} lookup function to perform the lookup
@@ -66,7 +66,7 @@ function getImageFolders_(parentFolder, imageFolderNames) {
 function getParentFolder_(spreadsheet) {
     const parentFolders = immutableArray_(DriveApp.getFileById(spreadsheet.getId()).getParents())
 
-    if (parentFolders.length === 0) throw new Error(`No parent parent folder found for sheet`)
+    if (parentFolders.length === 0) throw new Error(`No parent folder found for sheet`)
     if (parentFolders.length > 1) throw new Error(`More than one parent folder found for sheet`)
 
     return parentFolders[0]
