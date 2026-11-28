@@ -9,8 +9,6 @@ First, guests at the event should register their email, name, photo booth and ph
 
 It is recommended not to touch the linked sheet but rather create a new sheet and use `IMPORTRANGE` to synchronize the values from the real response sheet. An additional status column must be added outside the `IMPORTRANGE` or `ARRAYFORMULA` area.
 
-*TODO: make public templates for the form and sheet.*
-
 In the sheet with all the imported data and the added status column, create a Google Apps Script under "Extensions" > "Apps Script". Replace the automatically generated code inside `Code.gs` with the code in `example/Code.js` from this repository. Import this library via its Script ID as `PhotoMailer` and pick a version number, not `HEAD`. The Script ID is found under the library project's Project Settings. To create your own copy of the library, see *Push to your own script* below.
 
 The column headings in the first row must match the column names in `DEFAULT_CONFIG` (`recipientColumn`, `statusColumn`, `boothColumn` and `imageNumbersColumn`). If the sheet uses another name, the config can be partially overridden via the optional parameter `config_overrides` to `sendEmails`, e.g.:
